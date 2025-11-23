@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, ShoppingCart, Package, Minus, Plus, Upload, Image, X } from "lucide-react";
+// src/components/PosterDetail.jsx
+import React, { useState, useEffect, useCallback } from "react";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { ArrowLeft, ShoppingCart, Package, Minus, Plus, Image, X, Tag } from "lucide-react";
 import Navbar from "./Navbar";
 import { useCart } from "../Context/CartContext";
 import "./PosterDetail.css";
@@ -8,6 +9,7 @@ import "./PosterDetail.css";
 function PosterDetails() {
     const { id } = useParams();
     const navigate = useNavigate();
+    const location = useLocation();
     const { addToCart } = useCart();
     const [poster, setPoster] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -15,10 +17,6 @@ function PosterDetails() {
     const [selectedStyle, setSelectedStyle] = useState("Black Frame");
     const [selectedSize, setSelectedSize] = useState("20*30 cm");
     const [quantity, setQuantity] = useState(1);
-    const [recommendedPosters, setRecommendedPosters] = useState([]);
-    const [loadingRecommended, setLoadingRecommended] = useState(false);
-
-    // State for frame class
     const [frameClass, setFrameClass] = useState("black-frame");
 
     // Custom poster upload
@@ -26,42 +24,42 @@ function PosterDetails() {
     const [imagePreview, setImagePreview] = useState(null);
     const [uploadError, setUploadError] = useState(null);
 
+    // CRITICAL DEBUGGING
+    console.log("=== POSTER DETAIL DEBUG ===");
+    console.log("🔍 useParams():", useParams());
+    console.log("🎯 Poster ID:", id);
+    console.log("📊 ID type:", typeof id);
+    console.log("🌐 Current pathname:", location.pathname);
+    console.log("🔗 Full URL:", window.location.href);
+    console.log("========================");
+
     const isCustomPoster = id === "999";
 
-    // Style options
-    const styleOptions = [
-        "Black Frame",
-        "White Frame",
-        "Tableau Wooden NDF",
-        "350 gsm Coated Paper"
-    ];
+    // If ID is invalid or still ":id", show error immediately
+    useEffect(() => {
+        if (id === ":id" || !id) {
+            console.error("❌ ROUTING ERROR: Invalid ID received:", id);
+            setError(`Routing error: Invalid poster ID "${id}". Please check your navigation.`);
+            setLoading(false);
+            return;
+        }
+    }, [id]);
 
-    // Size options
-    const sizeOptions = [
-        "20*30 cm",
-        "30*40 cm",
-        "40*50 cm",
-        "50*60 cm",
-        "50*70 cm"
-    ];
+    // Style & Size options
+    const styleOptions = ["Black Frame", "White Frame", "Tableau Wooden NDF", "350 gsm Coated Paper"];
+    const sizeOptions = ["20*30 cm", "30*40 cm", "40*50 cm", "50*60 cm", "50*70 cm"];
 
-    // UPDATED: Map style to frame class — "Coated Paper" = no frame
+    // Map style to frame class
     const getFrameClassFromStyle = (style) => {
-        switch(style) {
-            case "Black Frame":
-                return "black-frame";
-            case "White Frame":
-                return "white-frame";
-            case "Tableau Wooden NDF":
-                return "wood-frame";
-            case "350 gsm Coated Paper":
-                return "no-frame";  // REMOVES ALL FRAME
-            default:
-                return "black-frame";
+        switch (style) {
+            case "Black Frame": return "black-frame";
+            case "White Frame": return "white-frame";
+            case "Tableau Wooden NDF": return "wood-frame";
+            case "350 gsm Coated Paper": return "no-frame";
+            default: return "black-frame";
         }
     };
 
-    // Handle style selection
     const handleStyleSelect = (style) => {
         setSelectedStyle(style);
         setFrameClass(getFrameClassFromStyle(style));
@@ -95,11 +93,11 @@ function PosterDetails() {
         setCustomImage(null);
         setImagePreview(null);
         setUploadError(null);
-        const fileInput = document.getElementById('custom-image-upload');
-        if (fileInput) fileInput.value = '';
+        const input = document.getElementById('custom-image-upload');
+        if (input) input.value = '';
     };
 
-    // Parse price safely
+    // Parse price
     const parsePrice = (price) => {
         if (typeof price === 'number') return price;
         if (typeof price === 'string') {
@@ -109,109 +107,94 @@ function PosterDetails() {
         return 0;
     };
 
-    // Image URL helper (recommended)
-    const getImageUrl = (url) => {
-        if (!url) return 'https://via.placeholder.com/400x500/eee/999?text=No+Image';
-        if (url.startsWith('http')) return url;
-        return `http://localhost:5000${url.startsWith('/') ? '' : '/'}${url}`;
+    // Calculate discount percentage
+    const calculateDiscountPercentage = (originalPrice, discountPrice) => {
+        if (!discountPrice || discountPrice >= originalPrice) return 0;
+        return Math.round(((originalPrice - discountPrice) / originalPrice) * 100);
     };
 
-    useEffect(() => {
-        if (!isCustomPoster) {
-            fetchPoster();
+    // Image URL helper function with cache busting
+    const getImageUrl = (url) => {
+        console.log('🖼️ Image URL from backend:', url);
+
+        if (!url) {
+            return '/placeholder-poster.jpg';
+        }
+
+        // Add cache busting to force refresh
+        if (url.includes('?')) {
+            return `${url}&v=${Date.now()}`;
         } else {
+            return `${url}?v=${Date.now()}`;
+        }
+    };
+
+    // Fetch poster function
+    const fetchPoster = useCallback(async () => {
+        try {
+            console.log('🔍 Fetching poster with ID:', id);
+
+            // ✅ Use absolute URL with backend port
+            const apiUrl = `http://192.168.0.100:3000/api/posters/${id}`;
+
+            console.log('🌐 API URL:', apiUrl);
+
+            const response = await fetch(apiUrl);
+            console.log('📡 Response status:', response.status);
+
+            if (!response.ok) {
+                throw new Error(`HTTP Error ${response.status}: ${response.statusText}`);
+            }
+
+            const data = await response.json();
+            console.log('✅ Received poster data:', data);
+
+            // Use the actual price data from backend (with discount support)
+            const originalPrice = parsePrice(data.price);
+            const discountPrice = data.discount_price ? parsePrice(data.discount_price) : null;
+            const finalPrice = discountPrice && discountPrice < originalPrice ? discountPrice : originalPrice;
+            const discountPercentage = discountPrice ? calculateDiscountPercentage(originalPrice, discountPrice) : 0;
+            const hasDiscount = discountPrice && discountPrice < originalPrice;
+
+            setPoster({
+                ...data,
+                originalPrice,
+                discountPrice,
+                finalPrice,
+                discountPercentage,
+                hasDiscount
+            });
+        } catch (err) {
+            console.error('❌ Error fetching poster:', err);
+            setError(`Failed to load poster: ${err.message}`);
+        } finally {
+            setLoading(false);
+        }
+    }, [id]);
+
+    useEffect(() => {
+        // Only fetch if ID is valid
+        if (id && id !== ":id" && !isCustomPoster) {
+            fetchPoster();
+        } else if (isCustomPoster) {
+            console.log('🎨 Setting up custom poster');
             setPoster({
                 id: 999,
                 title: "Custom Poster - Upload Your Design",
                 description: "Upload your own image and create a custom poster. We'll print your design on high-quality poster paper.",
                 price: 25.00,
                 originalPrice: 35.00,
+                discountPrice: 25.00,
+                finalPrice: 25.00,
+                discountPercentage: 29, // 29% off for custom posters
+                hasDiscount: true,
                 image_url: "/images/custom-poster-placeholder.jpg",
                 stock: 9999,
                 category_name: "Custom"
             });
             setLoading(false);
         }
-    }, [id, isCustomPoster]);
-
-    useEffect(() => {
-        if (poster && !isCustomPoster) {
-            fetchRecommendedPosters();
-        } else if (isCustomPoster) {
-            fetchRandomPosters();
-        }
-    }, [poster, isCustomPoster]);
-
-    const fetchPoster = async () => {
-        try {
-            const response = await fetch(`http://localhost:5000/api/posters/${id}`);
-            if (!response.ok) throw new Error('Poster not found');
-            const data = await response.json();
-
-            const price = parsePrice(data.price);
-            const originalPrice = price * 1.5;
-
-            setPoster({ ...data, price, originalPrice });
-        } catch (err) {
-            setError(err.message);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const fetchRecommendedPosters = async () => {
-        setLoadingRecommended(true);
-        try {
-            let url = 'http://localhost:5000/api/posters';
-            if (poster.category_id) {
-                url = `http://localhost:5000/api/posters/category/${poster.category_id}`;
-            }
-
-            const response = await fetch(url);
-            if (response.ok) {
-                let data = await response.json();
-                data = data.map(p => ({ ...p, price: parsePrice(p.price) }));
-                data = data.filter(p => p.id !== poster.id);
-
-                if (data.length < 4 && poster.category_id) {
-                    const additional = await fetch('http://localhost:5000/api/posters');
-                    if (additional.ok) {
-                        const extra = await additional.json();
-                        const more = extra
-                            .filter(p => p.id !== poster.id && !data.some(d => d.id === p.id))
-                            .slice(0, 4 - data.length)
-                            .map(p => ({ ...p, price: parsePrice(p.price) }));
-                        data = [...data, ...more];
-                    }
-                }
-
-                setRecommendedPosters(data.slice(0, 4));
-            }
-        } catch (err) {
-            console.error(err);
-            fetchRandomPosters();
-        } finally {
-            setLoadingRecommended(false);
-        }
-    };
-
-    const fetchRandomPosters = async () => {
-        setLoadingRecommended(true);
-        try {
-            const response = await fetch('http://localhost:5000/api/posters');
-            if (response.ok) {
-                let data = await response.json();
-                data = data.map(p => ({ ...p, price: parsePrice(p.price) }));
-                data = data.filter(p => p.id !== (poster?.id || id));
-                const shuffled = [...data].sort(() => 0.5 - Math.random());
-                setRecommendedPosters(shuffled.slice(0, 4));
-            }
-        } catch (err) {
-            console.error(err);
-        } finally {
-            setLoadingRecommended(false);
-        }
-    };
+    }, [id, isCustomPoster, fetchPoster]);
 
     const handleAddToCart = () => {
         if (isCustomPoster) {
@@ -223,11 +206,13 @@ function PosterDetails() {
             const cartItem = {
                 id: `custom-${Date.now()}`,
                 title: "Custom Poster - Your Design",
-                price: poster.price,
+                price: 25.00,
                 image_url: imagePreview,
                 quantity,
                 style: selectedStyle,
                 size: selectedSize,
+                frameStyle: selectedStyle,
+                frameSize: selectedSize,
                 frameColor: frameClass,
                 customImage,
                 isCustom: true
@@ -240,24 +225,25 @@ function PosterDetails() {
                 const cartItem = {
                     id: poster.id,
                     title: poster.title,
-                    price: poster.price,
+                    price: poster.finalPrice, // Use final price (with discount if applicable)
                     image_url: poster.image_url,
                     quantity,
                     style: selectedStyle,
                     size: selectedSize,
-                    frameColor: frameClass
+                    frameStyle: selectedStyle,
+                    frameSize: selectedSize,
+                    frameColor: frameClass,
+                    originalPrice: poster.originalPrice, // Include original price for display
+                    hasDiscount: poster.hasDiscount,
+                    discountPercentage: poster.discountPercentage
                 };
 
                 addToCart(cartItem);
+                alert('Poster added to cart!');
             } else {
                 alert('Out of stock!');
             }
         }
-    };
-
-    const handleRecommendedPosterClick = (posterId) => {
-        navigate(`/poster/${posterId}`);
-        window.scrollTo(0, 0);
     };
 
     const increaseQuantity = () => setQuantity(prev => prev + 1);
@@ -265,27 +251,39 @@ function PosterDetails() {
 
     const displayPrice = (price) => `LE ${parsePrice(price).toFixed(2)}`;
 
+    // Loading state
     if (loading) {
         return (
             <>
                 <Navbar />
                 <div className="poster-details-loading-container">
                     <div className="poster-details-spinner"></div>
-                    <p>Loading poster...</p>
+                    <p>Loading poster details...</p>
+                    <p style={{ fontSize: '14px', color: '#666', marginTop: '10px' }}>
+                        Poster ID: {id}
+                    </p>
                 </div>
             </>
         );
     }
 
+    // Error state
     if (error || !poster) {
         return (
             <>
                 <Navbar />
                 <div className="poster-details-error-container">
-                    <h2>Poster not found</h2>
-                    <button onClick={() => navigate('/')} className="poster-details-btn poster-details-btn-primary">
-                        Back to Home
-                    </button>
+                    <h2>Error Loading Poster</h2>
+                    <p className="poster-details-error-message">{error}</p>
+                    <p style={{ margin: '10px 0' }}>Poster ID: {id}</p>
+                    <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
+                        <button onClick={() => navigate('/')} className="poster-details-btn poster-details-btn-primary">
+                            Back to Home
+                        </button>
+                        <button onClick={() => window.location.reload()} className="poster-details-btn poster-details-btn-outline">
+                            Retry
+                        </button>
+                    </div>
                 </div>
             </>
         );
@@ -316,14 +314,17 @@ function PosterDetails() {
                                             <button onClick={removeCustomImage} className="poster-details-remove-image-btn">
                                                 <X size={20} />
                                             </button>
+                                            <label htmlFor="custom-image-upload" className="poster-details-reupload-btn">
+                                                Change Image
+                                            </label>
                                         </div>
                                     ) : (
-                                        <div className="poster-details-upload-placeholder">
+                                        <label htmlFor="custom-image-upload" className="poster-details-upload-placeholder">
                                             <Image size={48} />
                                             <h3>Upload Your Design</h3>
                                             <p>Click to select an image file</p>
                                             <span>JPEG, PNG, GIF, WebP • Max 5MB</span>
-                                        </div>
+                                        </label>
                                     )}
                                     <input
                                         id="custom-image-upload"
@@ -338,10 +339,21 @@ function PosterDetails() {
                                 </div>
                             ) : (
                                 <div className={`poster-details-frame ${frameClass}`}>
+                                    {/* DISCOUNT BADGE */}
+                                    {poster.hasDiscount && (
+                                        <div className="poster-details-discount-badge">
+                                            <Tag size={14} />
+                                            {poster.discountPercentage}% OFF
+                                        </div>
+                                    )}
                                     <img
                                         src={getImageUrl(poster.image_url)}
                                         alt={poster.title}
                                         className="poster-details-image-with-frame"
+                                        onError={(e) => {
+                                            console.error('❌ Image failed to load:', poster.image_url);
+                                            e.target.src = 'https://via.placeholder.com/400x500/eee/999?text=Image+Not+Found';
+                                        }}
                                     />
                                 </div>
                             )}
@@ -355,47 +367,45 @@ function PosterDetails() {
                                 <p className="poster-details-category-badge">{poster.category_name}</p>
                             )}
 
+                            {/* PRICE SECTION WITH DISCOUNT */}
                             <div className="poster-details-price-section">
-                                <span className="poster-details-current-price">{displayPrice(poster.price)}</span>
-                                {poster.originalPrice && (
-                                    <span className="poster-details-original-price">{displayPrice(poster.originalPrice)}</span>
+                                <div className="poster-details-price-main">
+                                    <span className="poster-details-current-price">
+                                        {displayPrice(poster.finalPrice)}
+                                    </span>
+                                    {poster.hasDiscount && (
+                                        <span className="poster-details-discount-percentage">
+                                            {poster.discountPercentage}% OFF
+                                        </span>
+                                    )}
+                                </div>
+
+                                {poster.hasDiscount && (
+                                    <div className="poster-details-original-price-container">
+                                        <span className="poster-details-original-price">
+                                            {displayPrice(poster.originalPrice)}
+                                        </span>
+                                        <span className="poster-details-savings">
+                                            Save {displayPrice(poster.originalPrice - poster.finalPrice)}
+                                        </span>
+                                    </div>
                                 )}
                             </div>
 
                             <div className="poster-details-description-section">
                                 <p>{poster.description}</p>
-                                {!isCustomPoster && (
-                                    <p className="poster-details-description-note">
-                                        Our designs are available in black or white frames, Tableau Wooden NDF, or as premium 350 gsm coated paper prints.
-                                        Each option is crafted to match different styles – from sleek modern finishes to artistic textures – and offered
-                                        in five versatile sizes ranging from 20-30 cm to 50-70 cm. Every piece is carefully packaged and securely shipped
-                                        to ensure it arrives in perfect condition, ready to elevate your space.
-                                    </p>
-                                )}
                             </div>
-
-                            {isCustomPoster && (
-                                <div className="poster-details-custom-features">
-                                    <h3>Custom Poster Features</h3>
-                                    <ul>
-                                        <li>High-quality poster printing</li>
-                                        <li>Multiple sizes available</li>
-                                        <li>Premium paper material</li>
-                                        <li>Fast processing and shipping</li>
-                                    </ul>
-                                </div>
-                            )}
 
                             {/* STYLE OPTIONS */}
                             <div className="poster-details-option-section">
-                                <h3>Style Option?</h3>
+                                <h3>Style Option</h3>
                                 <div className="poster-details-options-grid">
                                     {styleOptions.map(style => (
                                         <button
                                             key={style}
                                             className={`poster-details-style-option ${
                                                 selectedStyle === style ? 'active' : ''
-                                            } ${style === '350 gsm Coated Paper' ? 'coated-paper-btn' : ''}`}
+                                            }`}
                                             onClick={() => handleStyleSelect(style)}
                                         >
                                             {style}
@@ -424,11 +434,18 @@ function PosterDetails() {
                             <div className="poster-details-quantity-section">
                                 <h3>Quantity</h3>
                                 <div className="poster-details-quantity-selector">
-                                    <button className="poster-details-quantity-btn" onClick={decreaseQuantity} disabled={quantity <= 1}>
+                                    <button
+                                        className="poster-details-quantity-btn"
+                                        onClick={decreaseQuantity}
+                                        disabled={quantity <= 1}
+                                    >
                                         <Minus size={16} />
                                     </button>
                                     <span className="poster-details-quantity-display">{quantity}</span>
-                                    <button className="poster-details-quantity-btn" onClick={increaseQuantity}>
+                                    <button
+                                        className="poster-details-quantity-btn"
+                                        onClick={increaseQuantity}
+                                    >
                                         <Plus size={16} />
                                     </button>
                                 </div>
@@ -439,13 +456,23 @@ function PosterDetails() {
                                 <button
                                     onClick={handleAddToCart}
                                     disabled={!isCustomPoster && poster.stock === 0}
-                                    className={`poster-details-btn poster-details-btn-primary ${(!isCustomPoster && poster.stock === 0) ? 'disabled' : ''}`}
+                                    className={`poster-details-btn poster-details-btn-primary ${
+                                        (!isCustomPoster && poster.stock === 0) ? 'disabled' : ''
+                                    }`}
                                 >
                                     <ShoppingCart size={20} />
                                     {isCustomPoster ? 'Add Custom Poster to Cart' : 'Add to Cart'}
+                                    {poster.hasDiscount && (
+                                        <span className="poster-details-cart-discount">
+                                            &nbsp;•&nbsp;{poster.discountPercentage}% OFF
+                                        </span>
+                                    )}
                                 </button>
 
-                                <button onClick={() => navigate('/shop')} className="poster-details-btn poster-details-btn-outline">
+                                <button
+                                    onClick={() => navigate('/shop')}
+                                    className="poster-details-btn poster-details-btn-outline"
+                                >
                                     Continue Shopping
                                 </button>
                             </div>
@@ -454,59 +481,15 @@ function PosterDetails() {
                             {!isCustomPoster && (
                                 <div className="poster-details-stock-info">
                                     <Package size={16} />
-                                    <span className={poster.stock > 0 ? 'poster-details-in-stock' : 'poster-details-out-of-stock'}>
-                                        {poster.stock > 0 ? 'in stock' : 'Out of stock'}
+                                    <span className={
+                                        poster.stock > 0 ? 'poster-details-in-stock' : 'poster-details-out-of-stock'
+                                    }>
+                                        {poster.stock > 0 ? 'In stock' : 'Out of stock'}
                                     </span>
                                 </div>
                             )}
                         </div>
                     </div>
-
-                    {/* RECOMMENDED POSTERS */}
-                    {!isCustomPoster && (recommendedPosters.length > 0 || loadingRecommended) && (
-                        <div className="poster-details-recommended-section">
-                            <h2>You may also like</h2>
-
-                            {loadingRecommended ? (
-                                <div className="poster-details-loading-recommended">
-                                    <div className="poster-details-spinner"></div>
-                                    <p>Loading recommendations...</p>
-                                </div>
-                            ) : (
-                                <div className="poster-details-recommended-grid">
-                                    {recommendedPosters.map((p) => (
-                                        <div
-                                            key={p.id}
-                                            className="poster-details-recommended-poster-card"
-                                            onClick={() => handleRecommendedPosterClick(p.id)}
-                                        >
-                                            <div className="poster-details-recommended-image-container">
-                                                <img
-                                                    src={getImageUrl(p.image_url)}
-                                                    alt={p.title}
-                                                    className="poster-details-recommended-poster-image"
-                                                />
-                                            </div>
-                                            <div className="poster-details-recommended-poster-info">
-                                                <h4>{p.title}</h4>
-                                                {p.category_name && (
-                                                    <p className="poster-details-recommended-poster-category">{p.category_name}</p>
-                                                )}
-                                                <p className="poster-details-recommended-poster-price">{displayPrice(p.price)}</p>
-                                                <div className="poster-details-recommended-stock-badge">
-                                                    {p.stock > 0 ? (
-                                                        <span className="poster-details-in-stock">In Stock</span>
-                                                    ) : (
-                                                        <span className="poster-details-out-of-stock">Out of Stock</span>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    )}
                 </div>
             </div>
         </>

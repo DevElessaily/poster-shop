@@ -1,300 +1,591 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #f5f5f5;
-    color: #1a1a1a;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    min-height: 100vh;
-}
-
-/* Cart Page */
+/* Enhanced Cart.css - Spotify Inspired */
 .cart-page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 20px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #121212 0%, #1a1a1a 100%);
+    padding: 32px 0;
+    color: #ffffff;
+    font-family: 'Circular', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Empty Cart */
-.empty-cart {
-    text-align: center;
-    padding: 80px 20px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-}
-
-.empty-cart h2 {
-    font-size: 32px;
-    margin-bottom: 16px;
-    color: #1a1a1a;
-}
-
-.empty-cart p {
-    color: #666;
-    margin-bottom: 30px;
-    font-size: 18px;
-}
-
-.shop-btn {
-    display: inline-block;
-    padding: 12px 30px;
-    background: #ff8000;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-.shop-btn:hover {
-    background: #e67300;
-    transform: translateY(-2px);
-}
-
-/* Cart Header */
 .cart-header {
+    max-width: 1200px;
+    margin: 0 auto 32px;
+    padding: 0 32px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
 .cart-header h1 {
-    font-size: 36px;
-    font-weight: 800;
-    color: #1a1a1a;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.cart-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cart-count {
+    background: #1db954;
+    color: #000000;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 8px rgba(29, 185, 84, 0.4);
 }
 
 .clear-cart-btn {
-    padding: 10px 20px;
-    background: #ff4444;
-    color: white;
-    border: none;
-    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(239, 68, 68, 0.1);
+    color: #e22134;
+    border: 1px solid rgba(226, 33, 52, 0.3);
+    padding: 10px 16px;
+    border-radius: 500px;
     cursor: pointer;
     font-weight: 600;
     transition: all 0.3s ease;
+    font-size: 14px;
 }
 
 .clear-cart-btn:hover {
-    background: #cc0000;
-    transform: translateY(-2px);
+    background: rgba(226, 33, 52, 0.2);
+    border-color: #e22134;
+    transform: translateY(-1px);
 }
 
-/* Cart Content */
 .cart-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
     display: grid;
-    grid-template-columns: 1fr 350px;
-    gap: 40px;
+    grid-template-columns: 1fr 400px;
+    gap: 32px;
+    align-items: start;
 }
 
-/* Cart Items */
+/* Cart Items - Spotify Card Style */
 .cart-items {
-    background: white;
-    border-radius: 15px;
-    padding: 30px;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .cart-item {
     display: grid;
-    grid-template-columns: 100px 1fr auto auto;
+    grid-template-columns: 100px 1fr auto auto auto;
     gap: 20px;
     align-items: center;
-    padding: 25px 0;
-    border-bottom: 1px solid #e0e0e0;
+    background: #181818;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #282828;
+    transition: all 0.3s ease;
+    position: relative;
 }
 
-.cart-item:last-child {
-    border-bottom: none;
+.cart-item:hover {
+    background: #282828;
+    border-color: #404040;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
-.cart-item img {
+.cart-item-image {
     width: 100px;
     height: 120px;
     object-fit: cover;
-    border-radius: 8px;
-    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    border: 1px solid #404040;
+}
+
+.item-details {
+    min-width: 0;
 }
 
 .item-details h3 {
-    font-size: 18px;
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
     font-weight: 700;
-    color: #1a1a1a;
-    margin-bottom: 8px;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .item-price {
-    color: #666;
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 5px;
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1db954;
+}
+
+.item-variants {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .item-variant {
-    color: #999;
-    font-size: 14px;
+    margin: 0;
+    font-size: 0.85rem;
+    color: #b3b3b3;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
 }
 
-/* Quantity Controls */
+.custom-badge {
+    background: rgba(29, 185, 84, 0.1) !important;
+    color: #1db954 !important;
+    border: 1px solid rgba(29, 185, 84, 0.3);
+}
+
+/* Quantity Controls - Spotify Style */
 .quantity-controls {
     display: flex;
     align-items: center;
     gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #404040;
 }
 
 .quantity-btn {
-    width: 36px;
-    height: 36px;
-    border: 2px solid #e0e0e0;
-    background: white;
-    border-radius: 6px;
+    background: #404040;
+    border: 1px solid #535353;
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
+    color: #b3b3b3;
 }
 
-.quantity-btn:hover {
-    background: #f0f0f0;
-    border-color: #ccc;
+.quantity-btn:hover:not(:disabled) {
+    background: #1db954;
+    border-color: #1db954;
+    color: #000000;
+}
+
+.quantity-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
 }
 
 .quantity {
-    font-size: 16px;
     font-weight: 600;
-    min-width: 40px;
+    color: #ffffff;
+    min-width: 30px;
     text-align: center;
 }
 
 .item-total {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1a1a1a;
+    font-weight: 800;
+    color: #ffffff;
+    font-size: 1.1rem;
+    min-width: 100px;
+    text-align: right;
 }
 
 .remove-btn {
-    background: none;
-    border: none;
-    color: #666;
-    cursor: pointer;
-    padding: 8px;
+    background: rgba(226, 33, 52, 0.1);
+    border: 1px solid rgba(226, 33, 52, 0.3);
+    color: #e22134;
     border-radius: 6px;
-    transition: all 0.3s ease;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
 .remove-btn:hover {
-    background: #ffebee;
-    color: #ff4444;
+    background: #e22134;
+    color: #ffffff;
 }
 
-/* Cart Summary */
+/* Cart Summary - Spotify Card */
 .cart-summary {
-    background: white;
-    border-radius: 15px;
-    padding: 30px;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-    height: fit-content;
     position: sticky;
     top: 100px;
 }
 
-.cart-summary h3 {
-    font-size: 24px;
+.summary-card {
+    background: #181818;
+    padding: 24px;
+    border-radius: 8px;
+    border: 1px solid #282828;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.summary-card h3 {
+    margin: 0 0 20px 0;
+    font-size: 1.3rem;
     font-weight: 700;
-    margin-bottom: 20px;
-    color: #1a1a1a;
+    color: #ffffff;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #282828;
 }
 
 .summary-line {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 12px 0;
-    border-bottom: 1px solid #e0e0e0;
-    color: #666;
+    border-bottom: 1px solid #282828;
 }
 
 .summary-line.total {
     border-bottom: none;
-    border-top: 2px solid #e0e0e0;
-    font-size: 20px;
+    border-top: 1px solid #282828;
+    margin-top: 16px;
+    padding-top: 16px;
+    font-size: 1.2rem;
     font-weight: 700;
-    color: #1a1a1a;
-    margin-top: 10px;
 }
 
-.shipping-notice {
-    background: #fff3cd;
-    padding: 12px;
-    border-radius: 8px;
-    margin: 15px 0;
-    font-size: 13px;
-    color: #856404;
-    border: 1px solid #ffeaa7;
+.total-amount {
+    color: #1db954;
+    font-size: 1.3rem;
 }
 
-/* Order Note */
-.order-note {
-    margin: 20px 0;
+.summary-label {
+    color: #b3b3b3;
+    font-weight: 500;
 }
 
-.order-note label {
-    display: block;
+.summary-value {
+    color: #ffffff;
     font-weight: 600;
-    color: #1a1a1a;
-    margin-bottom: 10px;
-    font-size: 14px;
 }
 
-.order-note textarea {
+/* Enhanced Order Note Section - Spotify Style */
+.order-note-section {
+    margin: 24px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid #282828;
+}
+
+.order-note-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.order-note-header label {
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.character-count {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: #6a6a6a;
+}
+
+.order-note-textarea {
     width: 100%;
     padding: 12px;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 14px;
+    border: 2px solid #404040;
+    border-radius: 6px;
+    font-size: 0.9rem;
     resize: vertical;
     min-height: 80px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    background: #282828;
+    color: #ffffff;
 }
 
-.order-note textarea:focus {
+.order-note-textarea:focus {
     outline: none;
-    border-color: #ff8000;
+    border-color: #1db954;
+    box-shadow: 0 0 0 2px rgba(29, 185, 84, 0.2);
+    background: #333333;
 }
 
-/* Checkout Button */
+.order-note-textarea::placeholder {
+    color: #6a6a6a;
+}
+
+.note-preview {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(29, 185, 84, 0.1);
+    border: 1px solid rgba(29, 185, 84, 0.3);
+    border-radius: 6px;
+    color: #1db954;
+    font-size: 0.85rem;
+}
+
+.note-preview small {
+    font-style: italic;
+    color: #b3b3b3;
+}
+
+/* Checkout Button - Spotify Green */
 .checkout-btn {
     width: 100%;
-    padding: 16px;
-    background: #1a1a1a;
-    color: white;
+    background: #1db954;
+    color: #000000;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
+    border-radius: 500px;
+    padding: 16px;
+    font-size: 1.1rem;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s;
-    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    margin: 20px 0 15px;
+    box-shadow: 0 4px 15px rgba(29, 185, 84, 0.3);
+    letter-spacing: 0.5px;
 }
 
-.checkout-btn:hover {
-    background: #ff8000;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(255, 128, 0, 0.3);
+.checkout-btn:hover:not(:disabled) {
+    background: #1ed760;
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(29, 185, 84, 0.4);
+}
+
+.checkout-btn:disabled {
+    background: #404040;
+    color: #6a6a6a;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.checkout-info {
+    text-align: center;
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(29, 185, 84, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(29, 185, 84, 0.3);
+}
+
+.checkout-info p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #1db954;
+    font-weight: 500;
+}
+
+.continue-shopping {
+    display: block;
+    text-align: center;
+    color: #b3b3b3;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 12px;
+    border: 1px solid #404040;
+    border-radius: 500px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.continue-shopping:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: #535353;
+}
+
+/* Empty Cart - Spotify Style */
+.empty-cart {
+    text-align: center;
+    padding: 80px 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.empty-cart h2 {
+    font-size: 2rem;
+    color: #ffffff;
+    margin-bottom: 16px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.empty-cart p {
+    color: #b3b3b3;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.shop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1db954;
+    color: #000000;
+    padding: 14px 28px;
+    border-radius: 500px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.shop-btn:hover {
+    background: #1ed760;
+    transform: scale(1.05);
+}
+
+/* Modal Styles - Spotify Dark Theme */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: #181818;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 1px solid #282828;
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #282828;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #b3b3b3;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.modal-body {
+    padding: 20px;
+    color: #b3b3b3;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    padding: 20px;
+    border-top: 1px solid #282828;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 500px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid;
+    font-size: 14px;
+    min-width: 100px;
+}
+
+.btn-primary {
+    background: #1db954;
+    color: #000000;
+    border-color: #1db954;
+}
+
+.btn-primary:hover {
+    background: #1ed760;
+    transform: scale(1.05);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #b3b3b3;
+    border-color: #404040;
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: #535353;
+}
+
+/* Scrollbar Styling */
+.cart-page::-webkit-scrollbar {
+    width: 8px;
+}
+
+.cart-page::-webkit-scrollbar-track {
+    background: #181818;
+}
+
+.cart-page::-webkit-scrollbar-thumb {
+    background: #404040;
+    border-radius: 4px;
+}
+
+.cart-page::-webkit-scrollbar-thumb:hover {
+    background: #535353;
 }
 
 /* Responsive Design */
-@media (max-width: 968px) {
+@media (max-width: 768px) {
     .cart-content {
         grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 0 20px;
     }
 
     .cart-summary {
@@ -306,217 +597,85 @@ body {
         gap: 15px;
     }
 
-    .cart-item img {
+    .cart-item-image {
         width: 80px;
         height: 100px;
-    }
-
-    .item-total, .remove-btn {
-        grid-column: 1 / -1;
-        justify-self: start;
-        margin-left: 95px;
-    }
-}
-
-@media (max-width: 768px) {
-    .cart-page {
-        padding: 20px;
-    }
-
-    .cart-header {
-        flex-direction: column;
-        gap: 15px;
-        align-items: flex-start;
-    }
-
-    .cart-header h1 {
-        font-size: 28px;
-    }
-}
-
-@media (max-width: 480px) {
-    .cart-items, .cart-summary {
-        padding: 20px;
-    }
-
-    .cart-item {
-        grid-template-columns: 60px 1fr;
-        gap: 12px;
-    }
-
-    .cart-item img {
-        width: 60px;
-        height: 80px;
     }
 
     .quantity-controls {
         grid-column: 1 / -1;
         justify-self: start;
-        margin-left: 72px;
+        margin-top: 10px;
     }
 
     .item-total, .remove-btn {
-        margin-left: 72px;
+        justify-self: end;
+    }
+
+    .cart-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 0 20px;
+    }
+
+    .cart-header-actions {
+        width: 100%;
+        justify-content: space-between;
     }
 }
 
+@media (max-width: 480px) {
+    .cart-header h1 {
+        font-size: 2rem;
+    }
 
-.continue-shopping {
-    background-color: whitesmoke;
-    padding: 15px;
-    border-radius: 8px;
-    display: block;
-    text-align: center;
-    color: #666;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
+    .cart-content {
+        padding: 0 16px;
+    }
 
-.continue-shopping:hover {
-    background-color: lightgrey;
-    color: #1a1a1a;
-}
+    .summary-card {
+        padding: 20px;
+    }
 
-/* Add to Cart.css */
-
-/* Modal Styles for Cart */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10000;
-    padding: 20px;
-}
-
-.modal-content {
-    background-color: white;
-    border-radius: 12px;
-    padding: 0;
-    width: 100%;
-    max-width: 400px;
-    max-height: 90vh;
-    overflow-y: auto;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    position: relative;
-    z-index: 10001;
-}
-
-.modal-header {
-    padding: 24px 24px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: white;
-    border-radius: 12px 12px 0 0;
-}
-
-.modal-header h3 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 600;
-    color: #1a1a1a;
-}
-
-.close-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: #666;
-    padding: 8px;
-    border-radius: 6px;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.close-btn:hover {
-    background: #f5f5f5;
-    color: #1a1a1a;
-}
-
-.modal-actions {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid #e5e5e5;
-}
-
-/* Buttons */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-decoration: none;
-}
-
-.btn-primary {
-    background: #ff8000;
-    color: white;
-}
-
-.btn-primary:hover {
-    background: #e67300;
-    transform: translateY(-1px);
-}
-
-.btn-outline {
-    background: transparent;
-    color: #666;
-    border: 1px solid #e5e5e5;
-}
-
-.btn-outline:hover {
-    background: #f8f9fa;
-    border-color: #666;
-}
-
-/* Continue Shopping Link as Link component */
-.continue-shopping {
-    display: block;
-    text-align: center;
-    color: #666;
-    text-decoration: none;
-    transition: color 0.3s ease;
-    padding: 12px;
-    border-radius: 6px;
-}
-
-.continue-shopping:hover {
-    color: #1a1a1a;
-    background: #f8f9fa;
-}
-
-/* Responsive modals */
-@media (max-width: 768px) {
-    .modal-overlay {
-        padding: 10px;
+    .cart-item {
+        padding: 16px;
     }
 
     .modal-content {
-        margin: 10px;
+        margin: 20px;
     }
+}
 
-    .modal-actions {
-        flex-direction: column;
-    }
+/* Loading Animation */
+.cart-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
 
-    .modal-actions .btn {
-        width: 100%;
-    }
+.cart-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #282828;
+    border-left: 4px solid #1db954;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Success State */
+.cart-success {
+    background: rgba(29, 185, 84, 0.1);
+    border: 1px solid rgba(29, 185, 84, 0.3);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+    color: #1db954;
+    font-weight: 600;
 }

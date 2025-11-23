@@ -1,522 +1,787 @@
 /* src/pages/Home.css */
 
-/* Home Page Specific Styles */
+/* Home Page Specific Styles - Spotify Inspired */
 .home-page {
-    background-color: #f8f9fa;
+background-color: #121212;
+color: #ffffff;
+font-family: 'Circular', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .home-page * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+margin: 0;
+padding: 0;
+box-sizing: border-box;
 }
 
 /* Home Container */
 .home-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 32px;
 }
 
 /* Home Section Spacing */
 .home-section {
-    padding: 80px 0;
+padding: 60px 0;
 }
 
 .home-section-title {
-    text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 50px;
-    color: #222;
-    font-weight: 900;
+font-size: 2rem;
+margin-bottom: 32px;
+color: #ffffff;
+font-weight: 700;
+letter-spacing: -0.5px;
 }
 
-.home-section-title::after {
-    content: '';
-    display: block;
-    width: 80px;
-    height: 4px;
-    background: #ff8000;
-    margin: 15px auto;
-    border-radius: 2px;
-}
-
-/* Home Marquee */
+/* Home Marquee - Spotify Style */
 .home-marquee {
-    background: linear-gradient(90deg, #ff8000, #ffa94d, #ff8000);
-    color: white;
-    padding: 12px 0;
-    overflow: hidden;
-    white-space: nowrap;
-    position: relative;
-    font-weight: bold;
-    letter-spacing: 1px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+background: linear-gradient(90deg, #1db954, #1ed760, #1db954);
+color: #000000;
+padding: 12px 0;
+overflow: hidden;
+white-space: nowrap;
+position: relative;
+font-weight: 700;
+font-size: 14px;
+letter-spacing: 0.5px;
 }
 
 .home-marquee::before, .home-marquee::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: 80px;
-    height: 100%;
-    z-index: 2;
+content: "";
+position: absolute;
+top: 0;
+width: 80px;
+height: 100%;
+z-index: 2;
 }
 
 .home-marquee::before {
-    left: 0;
-    background: linear-gradient(to right, #ff8000, transparent);
+left: 0;
+background: linear-gradient(to right, #1db954, transparent);
 }
 
 .home-marquee::after {
-    right: 0;
-    background: linear-gradient(to left, #ff8000, transparent);
+right: 0;
+background: linear-gradient(to left, #1db954, transparent);
 }
 
 .home-marquee span {
-    display: inline-block;
-    padding: 0 40px;
-    animation: home-scroll 10s linear infinite;
+display: inline-block;
+padding: 0 40px;
+animation: home-scroll 15s linear infinite;
 }
 
 @keyframes home-scroll {
-    0% {
-        transform: translateX(100%);
-    }
-    100% {
-        transform: translateX(-100%);
-    }
+0% {
+transform: translateX(100%);
+}
+100% {
+transform: translateX(-100%);
+}
 }
 
-/* Home Hero Section */
+/* Home Hero Section - Spotify Style */
 .home-hero-header {
-    color: white;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+min-height: 70vh;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+background: linear-gradient(135deg, #1db954 0%, #191414 100%);
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
 }
 
-/* Home Product Grid */
+.home-hero-content {
+text-align: center;
+color: white;
+max-width: 800px;
+padding: 0 20px;
+}
+
+.home-hero-content h1 {
+font-size: 4rem;
+font-weight: 900;
+margin-bottom: 24px;
+letter-spacing: -1.5px;
+line-height: 1.1;
+}
+
+.home-hero-content p {
+font-size: 1.25rem;
+margin-bottom: 40px;
+font-weight: 400;
+letter-spacing: 0.5px;
+line-height: 1.6;
+opacity: 0.9;
+}
+
+.home-hero-btn {
+background: #1db954;
+color: #000000;
+border: none;
+padding: 16px 48px;
+font-size: 1rem;
+font-weight: 700;
+border-radius: 500px;
+cursor: pointer;
+transition: all 0.3s ease;
+text-transform: none;
+letter-spacing: 1.5px;
+}
+
+.home-hero-btn:hover {
+background: #1ed760;
+transform: scale(1.04);
+}
+
+.home-hero-btn:active {
+transform: scale(1);
+}
+
+/* Home Product Grid - Spotify Card Style */
 .home-products {
-    padding: 60px 0;
+padding: 40px 0;
 }
 
 .home-product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 60px;
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 24px;
 }
 
 .home-product-card {
-    background-color: transparent;
-    border-radius: 0;
-    overflow: visible;
-    box-shadow: none;
-    transition: all 0.4s ease;
-    position: relative;
+background: #181818;
+border-radius: 8px;
+overflow: hidden;
+transition: all 0.3s ease;
+position: relative;
+padding: 20px;
 }
 
 .home-product-card:hover {
-    transform: translateY(-12px);
+background: #282828;
+transform: translateY(-8px);
 }
 
-/* Home Product Frame Styles */
+/* Home Product Frame Styles - Spotify Style */
 .home-product-frame {
-    position: relative;
-    padding: 0;
-    background: transparent;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 20px;
-    perspective: 1000px;
+position: relative;
+margin-bottom: 20px;
+border-radius: 8px;
+overflow: hidden;
 }
 
 .home-frame-inner {
-    position: relative;
-    width: 100%;
-    height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    transform-style: preserve-3d;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    border: 12px solid #2c2c2c;
-    background: transparent;
-    box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-        0 8px 25px rgba(0, 0, 0, 0.3),
-        0 4px 12px rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
+position: relative;
+width: 100%;
+height: 300px;
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+background: #333;
+border-radius: 8px;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .home-product-card:hover .home-frame-inner {
-    transform: translateY(-8px) rotateX(3deg);
-    box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.15),
-        0 15px 35px rgba(0, 0, 0, 0.25),
-        0 8px 20px rgba(0, 0, 0, 0.2);
+transform: none;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
 }
 
 /* Home Poster Image */
 .home-poster-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: all 0.3s ease;
 }
 
 .home-product-card:hover .home-poster-image {
-    transform: scale(1.05);
-    filter: brightness(1.05) contrast(1.1);
+transform: scale(1.05);
+filter: brightness(1.1);
 }
 
 /* Home Text Posters */
 .home-poster-content {
-    padding: 40px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    width: 100%;
-    position: relative;
-    z-index: 2;
+padding: 30px;
+text-align: center;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 100%;
+width: 100%;
+position: relative;
 }
 
 .home-poster-title {
-    font-size: 3rem;
-    font-weight: 900;
-    line-height: 1;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    color: #1a1a1a;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+font-size: 2.2rem;
+font-weight: 900;
+line-height: 1.1;
+margin-bottom: 12px;
+text-transform: uppercase;
+letter-spacing: 2px;
+color: #ffffff;
 }
 
 .home-poster-subtitle {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #1a1a1a;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+font-size: 1.5rem;
+font-weight: 600;
+margin-bottom: 16px;
+text-transform: uppercase;
+letter-spacing: 1.5px;
+color: #ffffff;
+opacity: 0.9;
 }
 
 .home-divider {
-    width: 70%;
-    height: 4px;
-    background: linear-gradient(90deg, transparent, #1a1a1a, transparent);
-    margin: 20px 0;
-    border: none;
-    border-radius: 2px;
+width: 60%;
+height: 2px;
+background: rgba(255, 255, 255, 0.3);
+margin: 16px 0;
+border: none;
+border-radius: 1px;
 }
 
 /* Home Text Poster Backgrounds */
 .home-frame-inner.home-frame-text-poster .home-poster-content {
-    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 50%, #ff6b6b 100%);
+background: linear-gradient(135deg, #405de6 0%, #5851db 50%, #833ab4 100%);
 }
 
 .home-frame-inner.home-frame-text-poster-2 .home-poster-content {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+background: linear-gradient(135deg, #1db954 0%, #1ed760 50%, #1db954 100%);
 }
 
 .home-frame-inner.home-frame-text-poster-3 .home-poster-content {
-    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 50%, #ff6b6b 100%);
 }
 
 /* Home Product Info */
 .home-product-info {
-    text-align: center;
-    padding: 0 10px;
+text-align: left;
+padding: 0;
 }
 
 .home-product-title {
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: #222;
+font-size: 1.1rem;
+font-weight: 700;
+margin-bottom: 8px;
+color: #ffffff;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
 }
 
 .home-product-frame-type {
-    color: #666;
-    margin-bottom: 10px;
-    font-size: 0.9rem;
+color: #b3b3b3;
+margin-bottom: 12px;
+font-size: 0.9rem;
+font-weight: 500;
 }
 
-.home-product-price {
-    color: #ff8000;
-    font-weight: bold;
-    font-size: 1.2rem;
-    margin-bottom: 15px;
+/* Discount Styles for Home Page */
+.home-discount-badge {
+position: absolute;
+top: 12px;
+left: 12px;
+background: #1db954;
+color: #000000;
+padding: 6px 12px;
+border-radius: 20px;
+font-size: 12px;
+font-weight: 700;
+z-index: 2;
+}
+
+.home-product-price-section {
+display: flex;
+align-items: center;
+gap: 8px;
+margin: 12px 0;
+}
+
+.home-product-current-price {
+font-size: 18px;
+font-weight: 700;
+color: #1db954;
+}
+
+.home-product-original-price {
+font-size: 14px;
+color: #b3b3b3;
+text-decoration: line-through;
 }
 
 .home-add-to-cart-btn {
-    background: #ff8000;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 25px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    width: 100%;
+background: #1db954;
+color: #000000;
+border: none;
+padding: 12px 24px;
+border-radius: 500px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.3s ease;
+width: 100%;
+font-size: 0.9rem;
+letter-spacing: 1px;
 }
 
 .home-add-to-cart-btn:hover {
-    background: #e67300;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(255, 128, 0, 0.3);
+background: #1ed760;
+transform: scale(1.02);
 }
 
-/* Home Side Menu */
+.home-discount-btn {
+background: #1db954 !important;
+}
+
+.home-cart-discount-badge {
+background: rgba(0, 0, 0, 0.2);
+padding: 2px 8px;
+border-radius: 12px;
+font-size: 11px;
+margin-left: 8px;
+font-weight: 600;
+}
+
+/* Home Side Menu - Spotify Style */
 .home-side-menu {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 350px;
-    height: 100%;
-    background: #222;
-    color: white;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
-    z-index: 2500;
-    overflow-y: auto;
+position: fixed;
+left: 0;
+top: 0;
+width: 300px;
+height: 100%;
+background: #000000;
+color: #b3b3b3;
+z-index: 2500;
+overflow-y: auto;
+border-right: 1px solid #282828;
 }
 
 .home-menu-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 2000;
-    backdrop-filter: blur(3px);
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.8);
+z-index: 2000;
+backdrop-filter: blur(5px);
 }
 
 .home-menu-content {
-    flex: 1;
-    padding: 20px;
+flex: 1;
+padding: 24px;
 }
 
 .home-menu-section {
-    margin-bottom: 30px;
+margin-bottom: 32px;
 }
 
 .home-menu-section h3 {
-    color: #ff8000;
-    font-size: 16px;
-    font-weight: 900;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+color: #ffffff;
+font-size: 14px;
+font-weight: 700;
+text-transform: uppercase;
+margin-bottom: 16px;
+letter-spacing: 1px;
+display: flex;
+align-items: center;
+gap: 12px;
 }
 
 .home-menu-list {
-    list-style: none;
+list-style: none;
 }
 
 .home-menu-list li {
-    margin-bottom: 8px;
+margin-bottom: 4px;
 }
 
 .home-menu-list li a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 15px;
-    background: #2a2a2a;
-    border-radius: 8px;
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s;
-    border: 2px solid transparent;
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 12px 16px;
+background: transparent;
+border-radius: 4px;
+color: #b3b3b3;
+text-decoration: none;
+font-weight: 500;
+transition: all 0.3s;
+font-size: 14px;
 }
 
 .home-menu-list li a:hover {
-    background: #ff8000;
-    border-color: #ff8000;
-    transform: translateX(5px);
+background: #282828;
+color: #ffffff;
+transform: none;
 }
 
-/* Home Footer */
+/* Home Footer - Spotify Style */
 .home-footer {
-    background: #1a1a1a;
-    color: white;
-    padding: 60px 20px 30px;
-    margin-top: 80px;
-    border-top: 3px solid #ff8000;
+background: #000000;
+color: #ffffff;
+padding: 60px 32px 30px;
+margin-top: 80px;
+border-top: 1px solid #282828;
 }
 
 .home-footer-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 40px;
-    margin-bottom: 40px;
+max-width: 1400px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 2fr 1fr 1fr 1fr;
+gap: 60px;
+margin-bottom: 40px;
 }
 
 .home-footer-section h3 {
-    color: #ff8000;
-    font-size: 20px;
-    font-weight: 900;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+color: #ffffff;
+font-size: 16px;
+font-weight: 700;
+margin-bottom: 20px;
+text-transform: uppercase;
+letter-spacing: 1px;
 }
 
 .home-footer-section ul {
-    list-style: none;
+list-style: none;
 }
 
 .home-footer-section ul li {
-    margin-bottom: 12px;
+margin-bottom: 12px;
 }
 
 .home-footer-section ul li a {
-    color: #ccc;
-    text-decoration: none;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 15px;
+color: #b3b3b3;
+text-decoration: none;
+transition: all 0.3s;
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 14px;
 }
 
 .home-footer-section ul li a:hover {
-    color: #ff8000;
-    padding-left: 5px;
+color: #1db954;
+padding-left: 0;
 }
 
 .home-footer-section p {
-    color: #ccc;
-    line-height: 1.8;
-    font-size: 15px;
-    margin-bottom: 10px;
+color: #b3b3b3;
+line-height: 1.8;
+font-size: 14px;
+margin-bottom: 10px;
 }
 
 .home-footer-bottom {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-top: 30px;
-    border-top: 1px solid #333;
-    text-align: center;
-    color: #888;
-    font-size: 14px;
+max-width: 1400px;
+margin: 0 auto;
+padding-top: 30px;
+border-top: 1px solid #282828;
+text-align: center;
+color: #b3b3b3;
+font-size: 12px;
 }
 
 /* Home Loading and Error States */
 .home-loading {
-    text-align: center;
-    padding: 2rem;
-    font-size: 1.1rem;
-    color: #666;
+text-align: center;
+padding: 2rem;
+font-size: 1.1rem;
+color: #b3b3b3;
 }
 
 .home-error {
-    text-align: center;
-    padding: 2rem;
-    color: #ff4444;
-    background: #ffeaea;
-    border-radius: 8px;
-    margin: 1rem 0;
+text-align: center;
+padding: 2rem;
+color: #ff4444;
+background: rgba(255, 68, 68, 0.1);
+border-radius: 8px;
+margin: 1rem 0;
+border: 1px solid rgba(255, 68, 68, 0.3);
 }
 
 .home-no-products {
-    text-align: center;
-    padding: 2rem;
-    color: #666;
-}
-
-/* Responsive Design for Home */
-@media (max-width: 768px) {
-    .home-frame-inner {
-        height: 320px;
-        border-width: 6px;
-    }
-
-    .home-poster-title {
-        font-size: 2.2rem;
-    }
-
-    .home-poster-subtitle {
-        font-size: 1.5rem;
-    }
-
-    .home-poster-content {
-        padding: 25px;
-    }
-
-    .home-product-grid {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        gap: 30px;
-    }
-
-    .home-side-menu {
-        width: 280px;
-    }
-
-    .home-footer-content {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-}
-
-@media (max-width: 480px) {
-    .home-frame-inner {
-        height: 280px;
-        border-width: 4px;
-    }
-
-    .home-poster-title {
-        font-size: 1.8rem;
-        letter-spacing: 2px;
-    }
-
-    .home-poster-subtitle {
-        font-size: 1.3rem;
-    }
-
-    .home-poster-content {
-        padding: 20px;
-    }
-
-    .home-section-title {
-        font-size: 26px;
-    }
+text-align: center;
+padding: 2rem;
+color: #b3b3b3;
 }
 
 /* Custom Poster Specific Styles */
 .home-frame-inner.home-frame-custom-poster .home-poster-content {
-    background: white;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
 .home-frame-inner.home-frame-custom-poster .home-poster-title,
 .home-frame-inner.home-frame-custom-poster .home-poster-subtitle {
-    color: black;
-    font-weight: 900;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-    letter-spacing: 2px;
+color: #ffffff;
+font-weight: 900;
+text-shadow: none;
+letter-spacing: 2px;
 }
 
 .home-frame-inner.home-frame-custom-poster .home-poster-title {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
+font-size: 2.2rem;
+margin-bottom: 10px;
 }
 
 .home-frame-inner.home-frame-custom-poster .home-poster-subtitle {
-    font-size: 1.8rem;
-    margin-bottom: 20px;
+font-size: 1.5rem;
+margin-bottom: 20px;
 }
+
+/* Play Button Style (Spotify Inspired) */
+.home-play-button {
+position: absolute;
+bottom: 20px;
+right: 20px;
+width: 48px;
+height: 48px;
+background: #1db954;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+opacity: 0;
+transform: translateY(8px);
+transition: all 0.3s ease;
+box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.home-product-card:hover .home-play-button {
+opacity: 1;
+transform: translateY(0);
+}
+
+.home-play-button:hover {
+background: #1ed760;
+transform: scale(1.1);
+}
+
+/* Responsive Design for Home */
+@media (max-width: 768px) {
+.home-container {
+padding: 0 20px;
+}
+
+text
+.home-frame-inner {
+    height: 250px;
+}
+
+.home-poster-title {
+    font-size: 1.8rem;
+}
+
+.home-poster-subtitle {
+    font-size: 1.2rem;
+}
+
+.home-poster-content {
+    padding: 20px;
+}
+
+.home-product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.home-side-menu {
+    width: 280px;
+}
+
+.home-footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+/* Home Shipping Banner Styles */
+.home-shipping-banner {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 0;
+    text-align: center;
+    position: relative;
+    z-index: 100;
+}
+
+.home-shipping-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.home-shipping-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.home-shipping-text strong {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.home-shipping-text span {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Update marquee to include shipping info */
+.home-marquee {
+    background: #1a1a1a;
+    color: white;
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Shipping info in sidebar */
+.home-shipping-sidebar-info {
+    padding: 12px;
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.home-shipping-sidebar-item {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.home-shipping-sidebar-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.home-shipping-sidebar-item strong {
+    display: block;
+    font-size: 14px;
+    color: #3b82f6;
+    margin-bottom: 4px;
+}
+
+.home-shipping-sidebar-item span {
+    font-size: 12px;
+    color: #666;
+}
+
+/* Shipping info in footer */
+.home-footer-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .home-shipping-content {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .home-shipping-text {
+        text-align: center;
+    }
+
+    .home-shipping-text strong {
+        font-size: 14px;
+    }
+
+    .home-shipping-text span {
+        font-size: 12px;
+    }
+
+    .home-marquee {
+        font-size: 12px;
+        padding: 6px 0;
+    }
+}
+.home-hero-content h1 {
+    font-size: 2.5rem;
+}
+
+.home-hero-content p {
+    font-size: 1.1rem;
+}
+
+.home-hero-btn {
+    padding: 14px 32px;
+}
+}
+
+@media (max-width: 480px) {
+.home-frame-inner {
+height: 200px;
+}
+
+text
+.home-poster-title {
+    font-size: 1.4rem;
+}
+
+.home-poster-subtitle {
+    font-size: 1rem;
+}
+
+.home-poster-content {
+    padding: 16px;
+}
+
+.home-section-title {
+    font-size: 1.5rem;
+}
+
+.home-hero-content h1 {
+    font-size: 2rem;
+}
+
+.home-hero-content p {
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+.home-hero-btn {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+}
+
+.home-hero-header {
+    min-height: 60vh;
+}
+
+.home-footer-content {
+    grid-template-columns: 1fr;
+}
+}
+
+/* Scrollbar Styling (Spotify Like) */
+.home-side-menu::-webkit-scrollbar {
+width: 12px;
+}
+
+.home-side-menu::-webkit-scrollbar-track {
+background: #000000;
+}
+
+.home-side-menu::-webkit-scrollbar-thumb {
+background: #404040;
+border-radius: 6px;
+}
+
+.home-side-menu::-webkit-scrollbar-thumb:hover {
+background: #505050;
+}
+

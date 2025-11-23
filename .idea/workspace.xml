@@ -5,23 +5,52 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="22505b1f-0b62-4af4-b07f-6a7604b5e477" name="Changes" comment="made some changes in design">
+      <change afterPath="$PROJECT_DIR$/server/controllers/deliveryPricingController.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/controllers/framePricingController.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/create-admin.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/routes/deliveryPricingRoutes.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/routes/framePricingRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitIgnore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitIgnore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/client/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/client/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/App.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/components/LoginModal.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/components/LoginModal.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/components/LoginModal.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/components/LoginModal.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/components/Navbar.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/components/Navbar.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/components/Navbar.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/components/Navbar.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/components/PosterDetail.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/components/PosterDetail.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/components/PosterDetail.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/components/PosterDetail.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/components/ProtectedRoute.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/components/RegisterModal.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/components/RegisterModal.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/pages/AdminDashboard.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/AdminDashboard.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/pages/AdminDashboard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/AdminDashboard.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/pages/Cart.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Cart.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/pages/Cart.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Cart.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/pages/CategoryPage.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/CategoryPage.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/pages/CategoryPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/CategoryPage.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/pages/Home.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Home.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/pages/Profile.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Profile.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/pages/Shop.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Shop.jsx" afterDir="false" />
-    </list>
-    <list id="24ddb208-c7c6-4166-81e8-a32e620e4c17" name="Changes by Moaz" comment="">
-      <change beforePath="$PROJECT_DIR$/client/src/components/PosterDetail.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/components/PosterDetail.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/components/PosterDetail.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/components/PosterDetail.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/pages/Checkout.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Checkout.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/pages/Checkout.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Checkout.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/pages/Home.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Home.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/pages/Home.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Home.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/pages/Orders.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Orders.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/pages/Orders.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Orders.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/pages/Profile.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Profile.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/pages/Profile.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Profile.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/pages/Shop.css" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Shop.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/pages/Shop.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/pages/Shop.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/config/db.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/config/db.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/controllers/adminController.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/controllers/adminController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/controllers/orderController.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/controllers/orderController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/controllers/posterController.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/controllers/posterController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/server/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/server/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/routes/adminRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/routes/adminRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/routes/orderRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/routes/orderRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/routes/posterRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/routes/posterRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/server.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/server.js" afterDir="false" />
     </list>
+    <list id="24ddb208-c7c6-4166-81e8-a32e620e4c17" name="Changes by Moaz" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -40,15 +69,6 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-  </component>
-  <component name="LineStatusTrackerManager">
-    <file path="$PROJECT_DIR$/client/src/components/PosterDetail.css">
-      <ranges>
-        <range start1="354" end1="373" start2="354" end2="374" changelist="24ddb208-c7c6-4166-81e8-a32e620e4c17" />
-        <range start1="375" end1="389" start2="376" end2="378" changelist="24ddb208-c7c6-4166-81e8-a32e620e4c17" />
-        <range start1="896" end1="896" start2="885" end2="886" changelist="22505b1f-0b62-4af4-b07f-6a7604b5e477" />
-      </ranges>
-    </file>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
@@ -69,7 +89,8 @@
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/DELL/PycharmProjects/posters/uploads&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/User/Posters&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -77,7 +98,7 @@
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
     &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\DELL\\AppData\\Roaming\\JetBrains\\PyCharm2025.2\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -88,10 +109,11 @@
       <recent name="C:\Users\DELL\PycharmProjects\posters" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\User\Posters\server" />
+      <recent name="C:\Users\User\Posters" />
+      <recent name="C:\Users\User\Posters\server\routes" />
+      <recent name="C:\Users\User\Posters\server\uploads" />
       <recent name="C:\Users\DELL\PycharmProjects\posters\client\src\components" />
-      <recent name="C:\Users\DELL\PycharmProjects\posters\client\src\pages" />
-      <recent name="C:\Users\DELL\PycharmProjects\posters\client\public" />
-      <recent name="C:\Users\DELL\PycharmProjects\posters" />
     </key>
   </component>
   <component name="RunManager">
@@ -109,11 +131,11 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-PY-252.27397.106" />
-        <option value="bundled-python-sdk-4e2b1448bda8-9a97661f3031-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.27397.106" />
+        <option value="bundled-python-sdk-fb887030ada0-aa17d162503b-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-243.21565.199" />
       </set>
     </attachedChunks>
   </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="22505b1f-0b62-4af4-b07f-6a7604b5e477" name="Changes" comment="" />

@@ -24,8 +24,8 @@ function Profile() {
                 return;
             }
 
-            // Fetch user data
-            const userResponse = await fetch('http://localhost:5000/api/auth/me', {
+            // Fetch user data - FIXED: Use your IP address for mobile compatibility
+            const userResponse = await fetch('http://192.168.0.100:3000/api/auth/me', {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -35,8 +35,8 @@ function Profile() {
             const userData = await userResponse.json();
             setUser(userData);
 
-            // Fetch user orders
-            const ordersResponse = await fetch('http://localhost:5000/api/orders/my', {
+            // Fetch user orders - FIXED: Removed double colon
+            const ordersResponse = await fetch('http://192.168.0.100:3000/api/orders/my', {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }

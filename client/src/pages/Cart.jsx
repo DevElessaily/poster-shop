@@ -1,6 +1,6 @@
-// Cart.jsx
+// src/pages/Cart.jsx - COMPLETE WITH ORDER NOTE FUNCTIONALITY
 import React, {useState} from "react";
-import {Minus, Plus, Trash2} from "lucide-react";
+import {Minus, Plus, Trash2, MessageCircle} from "lucide-react";
 import {useCart} from "../Context/CartContext";
 import "./Cart.css";
 import {useNavigate, Link} from "react-router-dom";
@@ -14,12 +14,8 @@ const Cart = () => {
     const [showRemoveModal, setShowRemoveModal] = useState(false);
     const [itemToRemove, setItemToRemove] = useState(null);
 
-    const SHIPPING_THRESHOLD = 2500;
-    const SHIPPING_COST = 50;
-
     const subtotal = getCartTotal();
-    const shipping = subtotal >= SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
-    const total = subtotal + shipping;
+    const total = subtotal; // No shipping cost in cart
 
     const navigate = useNavigate();
 
@@ -37,12 +33,10 @@ const Cart = () => {
         }
     };
 
-
     const handleRemoveItem = (itemId, itemName) => {
         setItemToRemove({ id: itemId, name: itemName });
         setShowRemoveModal(true);
     };
-
 
     const confirmRemoveItem = () => {
         if (itemToRemove) {
@@ -52,15 +46,17 @@ const Cart = () => {
         }
     };
 
-
     const handleCheckout = () => {
         if (cartItems.length === 0) {
             setShowEmptyCartModal(true);
             return;
         }
-        navigate("/checkout");
-    };
 
+        // Pass order note to checkout page via navigation state
+        navigate("/checkout", {
+            state: { orderNote }
+        });
+    };
 
     const handleClearCart = () => {
         if (cartItems.length === 0) return;
@@ -69,12 +65,22 @@ const Cart = () => {
         setItemToRemove({ id: 'all', name: 'all items' });
     };
 
-
     const confirmClearCart = () => {
         clearCart();
         setShowRemoveModal(false);
         setItemToRemove(null);
+        setOrderNote(""); // Clear order note when cart is cleared
     };
+
+    // Format frame color for display
+    const formatFrameColor = (frameColor) => {
+        if (!frameColor) return '';
+        return frameColor.replace('-frame', '').replace(/([A-Z])/g, ' $1').trim();
+    };
+
+    // Character counter for order note
+    const noteCharacterCount = orderNote.length;
+    const noteMaxCharacters = 500;
 
     if (cartItems.length === 0) {
         return (
@@ -97,29 +103,55 @@ const Cart = () => {
             <Navbar/>
             <div className="cart-header">
                 <h1>Shopping Cart</h1>
-
-                <button onClick={handleClearCart} className="clear-cart-btn">
-                    Clear Cart
-                </button>
+                <div className="cart-header-actions">
+                    <span className="cart-count">{cartItems.length} {cartItems.length === 1 ? 'item' : 'items'}</span>
+                    <button onClick={handleClearCart} className="clear-cart-btn">
+                        <Trash2 size={16}/>
+                        Clear Cart
+                    </button>
+                </div>
             </div>
 
             <div className="cart-content">
                 <div className="cart-items">
                     {cartItems.map(item => (
                         <div key={item.id} className="cart-item">
-                            <img src={item.image_url || item.image} alt={item.title || item.name}/>
+                            <img
+                                src={item.image_url || item.image}
+                                alt={item.title || item.name}
+                                className="cart-item-image"
+                                onError={(e) => {
+                                    e.target.src = 'https://via.placeholder.com/100x120/4A90E2/FFFFFF?text=Poster';
+                                }}
+                            />
 
                             <div className="item-details">
                                 <h3>{item.title || item.name}</h3>
                                 <p className="item-price">LE {(item.price || 0).toFixed(2)}</p>
-                                <p className="item-variant">
-                                    {item.style && `Style: ${item.style}`}
-                                    {item.size && ` | Size: ${item.size}`}
-                                    {item.frameColor && ` | Frame: ${item.frameColor.replace('-frame', '')}`}
-                                </p>
+
+                                {/* IMPROVED VARIANT DISPLAY */}
+                                <div className="item-variants">
+                                    {item.frameStyle && (
+                                        <p className="item-variant">Frame Style: {item.frameStyle}</p>
+                                    )}
+                                    {item.frameSize && (
+                                        <p className="item-variant">Size: {item.frameSize}</p>
+                                    )}
+                                    {item.frameColor && (
+                                        <p className="item-variant">Frame Type: {formatFrameColor(item.frameColor)}</p>
+                                    )}
+                                    {/* Fallback for old data structure */}
+                                    {!item.frameStyle && item.style && (
+                                        <p className="item-variant">Style: {item.style}</p>
+                                    )}
+                                    {!item.frameSize && item.size && (
+                                        <p className="item-variant">Size: {item.size}</p>
+                                    )}
+                                </div>
+
                                 {item.isCustom && (
-                                    <p className="item-variant" style={{color: '#ff8000', fontStyle: 'italic'}}>
-                                        Custom Poster
+                                    <p className="item-variant custom-badge">
+                                        🎨 Custom Poster
                                     </p>
                                 )}
                             </div>
@@ -128,6 +160,7 @@ const Cart = () => {
                                 <button
                                     onClick={() => decreaseQuantity(item.id)}
                                     className="quantity-btn"
+                                    disabled={item.quantity <= 1}
                                 >
                                     <Minus size={16}/>
                                 </button>
@@ -135,6 +168,7 @@ const Cart = () => {
                                 <button
                                     onClick={() => increaseQuantity(item.id)}
                                     className="quantity-btn"
+                                    disabled={item.quantity >= 99}
                                 >
                                     <Plus size={16}/>
                                 </button>
@@ -147,6 +181,7 @@ const Cart = () => {
                             <button
                                 onClick={() => handleRemoveItem(item.id, item.title || item.name)}
                                 className="remove-btn"
+                                title="Remove item"
                             >
                                 <Trash2 size={18}/>
                             </button>
@@ -155,46 +190,63 @@ const Cart = () => {
                 </div>
 
                 <div className="cart-summary">
-                    <h3>Order Summary</h3>
-                    <div className="summary-line">
-                        <span>Subtotal:</span>
-                        <span>LE {subtotal.toFixed(2)}</span>
-                    </div>
-                    <div className="summary-line">
-                        <span>Shipping:</span>
-                        <span>{shipping === 0 ? 'FREE' : `LE ${shipping.toFixed(2)}`}</span>
-                    </div>
-                    {subtotal < SHIPPING_THRESHOLD && (
-                        <div className="shipping-notice">
-                            Add LE {(SHIPPING_THRESHOLD - subtotal).toFixed(2)} more for FREE shipping!
+                    <div className="summary-card">
+                        <h3>Order Summary</h3>
+
+                        <div className="summary-line">
+                            <span>Subtotal ({cartItems.length} {cartItems.length === 1 ? 'item' : 'items'}):</span>
+                            <span>LE {subtotal.toFixed(2)}</span>
                         </div>
-                    )}
-                    <div className="summary-line total">
-                        <span>Total:</span>
-                        <span>LE {total.toFixed(2)}</span>
+
+                        <div className="summary-line total">
+                            <span>Total:</span>
+                            <span className="total-amount">LE {total.toFixed(2)}</span>
+                        </div>
+
+                        {/* Enhanced Order Note Section */}
+                        <div className="order-note-section">
+                            <div className="order-note-header">
+                                <MessageCircle size={18} />
+                                <label>Order Note (Optional)</label>
+                                <span className="character-count">
+                                    {noteCharacterCount}/{noteMaxCharacters}
+                                </span>
+                            </div>
+                            <textarea
+                                value={orderNote}
+                                onChange={(e) => {
+                                    if (e.target.value.length <= noteMaxCharacters) {
+                                        setOrderNote(e.target.value);
+                                    }
+                                }}
+                                placeholder="Add special instructions, delivery notes, or any comments for your order..."
+                                className="order-note-textarea"
+                                rows="4"
+                            />
+                            {noteCharacterCount > 0 && (
+                                <div className="note-preview">
+                                    <small>Your note: "{orderNote}"</small>
+                                </div>
+                            )}
+                        </div>
+
+                        <button onClick={handleCheckout} className="checkout-btn">
+                            Proceed to Checkout
+                        </button>
+
+                        <div className="checkout-info">
+                            <p>📦 Shipping calculated at checkout</p>
+                            <p>💰 Cash on Delivery available</p>
+                        </div>
+
+                        <Link to="/shop" className="continue-shopping">
+                            Continue Shopping
+                        </Link>
                     </div>
-
-                    <div className="order-note">
-                        <label>Order note (optional)</label>
-                        <textarea
-                            value={orderNote}
-                            onChange={(e) => setOrderNote(e.target.value)}
-                            placeholder="Add a note to your order..."
-                        />
-                    </div>
-
-                    <button onClick={handleCheckout} className="checkout-btn">
-                        Proceed to Checkout
-                    </button>
-
-
-                    <Link to="/shop" className="continue-shopping">
-                        Continue Shopping
-                    </Link>
                 </div>
             </div>
 
-
+            {/* Empty Cart Modal */}
             {showEmptyCartModal && (
                 <div className="modal-overlay">
                     <div className="modal-content">
@@ -227,7 +279,7 @@ const Cart = () => {
                 </div>
             )}
 
-
+            {/* Remove Item Modal */}
             {showRemoveModal && itemToRemove && (
                 <div className="modal-overlay">
                     <div className="modal-content">
@@ -244,6 +296,11 @@ const Cart = () => {
                                     : `Are you sure you want to remove "${itemToRemove.name}" from your cart?`
                                 }
                             </p>
+                            {itemToRemove.id === 'all' && orderNote && (
+                                <p style={{ fontSize: '14px', color: '#666', marginBottom: '16px', fontStyle: 'italic' }}>
+                                    Your order note will also be cleared.
+                                </p>
+                            )}
                             <div className="modal-actions">
                                 <button
                                     className="btn btn-outline"

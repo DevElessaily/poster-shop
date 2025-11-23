@@ -2,17 +2,18 @@ import React, { useState, useEffect } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import { Home, Package, ArrowLeft, ShoppingCart } from "lucide-react";
 import Navbar from "../components/Navbar";
-import { useCart } from "../Context/CartContext"; // Make sure this path is correct
+import { useCart } from "../Context/CartContext";
 import "./CategoryPage.css";
 
 function CategoryPage() {
   const { categoryId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const { addToCart } = useCart(); // Get addToCart function from context
+  const { addToCart } = useCart();
   const [posters, setPosters] = useState([]);
   const [loading, setLoading] = useState(true);
   const [categoryName, setCategoryName] = useState("");
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     if (location.state?.categoryName) {
@@ -23,16 +24,57 @@ function CategoryPage() {
 
   const fetchPostersByCategory = async () => {
     setLoading(true);
+    setError(null);
     try {
-      const response = await fetch(`http://localhost:5000/api/posters/category/${categoryId}`);
-      const data = await response.json();
-      setPosters(data);
+      console.log(`🔍 Fetching posters for category: ${categoryId}`);
 
-      if (!categoryName && data.length > 0 && data[0].category_name) {
-        setCategoryName(data[0].category_name);
+      // USE THE CORRECT ENDPOINT THAT EXISTS
+      const response = await fetch(`http://192.168.0.100:3000/api/posters/categories/${categoryId}/posters`);
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch category posters: ${response.status}`);
       }
+
+      const data = await response.json();
+      console.log('✅ Category posters response:', data);
+
+      // Handle different response formats
+      let postersData = [];
+      if (Array.isArray(data)) {
+        postersData = data;
+      } else if (data.results && Array.isArray(data.results)) {
+        postersData = data.results;
+      } else if (data.success && Array.isArray(data.results)) {
+        postersData = data.results;
+      } else {
+        throw new Error('Invalid response format from server');
+      }
+
+      console.log(`✅ Found ${postersData.length} posters for category`);
+      setPosters(postersData);
+
+      // Set category name
+      if (!categoryName && postersData.length > 0 && postersData[0].category_name) {
+        setCategoryName(postersData[0].category_name);
+      } else if (!categoryName) {
+        // Fallback: fetch category name from categories endpoint
+        try {
+          const categoriesResponse = await fetch(`http://localhost:3000/api/categories`);
+          if (categoriesResponse.ok) {
+            const categoriesData = await categoriesResponse.json();
+            const foundCategory = categoriesData.find(cat => cat.id.toString() === categoryId);
+            if (foundCategory) {
+              setCategoryName(foundCategory.name);
+            }
+          }
+        } catch (err) {
+          console.error('Failed to fetch category name:', err);
+        }
+      }
+
     } catch (err) {
-      console.error('Failed to fetch posters:', err);
+      console.error('❌ Failed to fetch posters:', err);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -50,7 +92,6 @@ function CategoryPage() {
     return "In Stock";
   };
 
-  // Add to cart function
   const handleAddToCart = (poster) => {
     if (poster.stock > 0) {
       addToCart({
@@ -61,6 +102,7 @@ function CategoryPage() {
         quantity: 1
       });
       // Optional: Show feedback to user
+      alert(`${poster.title} added to cart!`);
     } else {
       alert('This poster is out of stock!');
     }
@@ -80,11 +122,37 @@ function CategoryPage() {
     );
   }
 
+  if (error) {
+    return (
+      <>
+        <Navbar />
+        <div className="category-dashboard">
+          <div className="error-container">
+            <h3>Error Loading Category</h3>
+            <p>{error}</p>
+            <p style={{ fontSize: '14px', color: '#666', marginTop: '10px' }}>
+              Available endpoints:
+              <br />
+              • GET /api/posters/categories/:categoryId/posters
+              <br />
+              • GET /api/categories
+            </p>
+            <button
+              className="btn btn-primary"
+              onClick={() => window.location.reload()}
+            >
+              Try Again
+            </button>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <Navbar />
       <div className="category-dashboard">
-
         <div className="admin-container">
           <div className="admin-sidebar">
             <nav className="admin-nav">
@@ -135,6 +203,9 @@ function CategoryPage() {
                         <img
                           src={poster.image_url}
                           alt={poster.title}
+                          onError={(e) => {
+                            e.target.src = 'https://via.placeholder.com/300x400?text=No+Image';
+                          }}
                         />
                         <div className={`stock-badge1 ${getStockBadge(poster.stock)}`}>
                           {getStockText(poster.stock)}

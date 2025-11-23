@@ -1,16 +1,18 @@
-/* Shop.css - Specific class names */
+/* Shop.css - Spotify Inspired Dark Theme */
 .shop-page {
   min-height: 100vh;
-  background: #f8f9fa;
+  background: linear-gradient(135deg, #121212 0%, #1a1a1a 50%, #121212 100%);
+  color: #ffffff;
 }
 
 .shop-header {
-  background: white;
-  border-bottom: 1px solid #e5e5e5;
+  background: rgba(18, 18, 18, 0.95);
+  border-bottom: 1px solid #282828;
   padding: 20px 0;
   position: sticky;
   top: 0;
   z-index: 100;
+  backdrop-filter: blur(10px);
 }
 
 .shop-header-content {
@@ -25,12 +27,16 @@
 .shop-header h1 {
   font-size: 28px;
   font-weight: 800;
-  color: #1a1a1a;
+  color: #ffffff;
   margin: 0;
+  background: linear-gradient(135deg, #1db954, #1ed760);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .shop-title-accent {
-  color: #ff8000;
+  color: #1db954;
 }
 
 .shop-header-actions {
@@ -38,18 +44,22 @@
   gap: 12px;
 }
 
+/* Layout */
 .shop-layout {
   max-width: 1400px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 280px 1fr;
   min-height: calc(100vh - 80px);
+  gap: 0;
 }
 
+/* Sidebar - Spotify Navigation Style */
 .shop-sidebar {
-  background: white;
-  border-right: 1px solid #e5e5e5;
-  padding: 30px 0;
+  background: #000000;
+  border-right: 1px solid #282828;
+  padding: 24px 0;
+  height: 100%;
 }
 
 .shop-nav {
@@ -57,31 +67,35 @@
   flex-direction: column;
   padding: 0 20px;
   height: 100%;
+  gap: 24px;
 }
 
 .shop-filters {
-  padding: 20px 0;
+  padding: 0;
 }
 
 .filters-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0 0 20px 0;
-  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: #b3b3b3;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .filter-group {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .filter-label {
   display: block;
-  font-weight: 500;
-  color: #333;
-  margin-bottom: 8px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 12px;
   font-size: 14px;
 }
 
+/* Search - Spotify Style */
 .shop-search-container {
   position: relative;
   display: flex;
@@ -91,71 +105,111 @@
 .shop-search-container svg {
   position: absolute;
   left: 12px;
-  color: #666;
+  color: #b3b3b3;
 }
 
 .shop-search-input {
   width: 100%;
-  padding: 10px 12px 10px 36px;
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
+  padding: 12px 12px 12px 40px;
+  background: #282828;
+  border: 2px solid #404040;
+  border-radius: 8px;
   font-size: 14px;
-  transition: border-color 0.3s ease;
+  transition: all 0.3s ease;
+  color: #ffffff;
 }
 
 .shop-search-input:focus {
   outline: none;
-  border-color: #ff8000;
+  border-color: #1db954;
+  background: #333333;
 }
 
+.shop-search-input::placeholder {
+  color: #b3b3b3;
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #b3b3b3;
+  cursor: pointer;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clear-search-btn:hover {
+  color: #ffffff;
+}
+
+/* Category Select */
 .shop-category-select {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
+  padding: 12px;
+  background: #282828;
+  border: 2px solid #404040;
+  border-radius: 8px;
   font-size: 14px;
-  background: white;
+  color: #ffffff;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .shop-category-select:focus {
   outline: none;
-  border-color: #ff8000;
+  border-color: #1db954;
+  background: #333333;
 }
 
+/* Results Count */
 .shop-results-count {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px;
-  background: #f8f9fa;
-  border-radius: 6px;
+  padding: 16px;
+  background: #282828;
+  border-radius: 8px;
   font-size: 14px;
+  border-left: 4px solid #1db954;
 }
 
 .results-number {
-  background: #ff8000;
-  color: white;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-weight: 600;
+  background: #1db954;
+  color: #000000;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 700;
   font-size: 12px;
 }
 
 .results-text {
-  color: #666;
+  color: #b3b3b3;
 }
 
+.clear-filters-btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Main Content */
 .shop-main {
   padding: 40px;
-  background: #f8f9fa;
+  background: transparent;
 }
 
 .shop-content {
-  background: white;
+  background: rgba(24, 24, 24, 0.8);
   border-radius: 12px;
   padding: 30px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border: 1px solid #282828;
+  backdrop-filter: blur(10px);
 }
 
 .shop-section-header {
@@ -163,62 +217,89 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  border-bottom: 2px solid #f0f0f0;
-  padding-bottom: 15px;
+  border-bottom: 2px solid #282828;
+  padding-bottom: 20px;
 }
 
 .shop-header-info h2 {
-  font-size: 24px;
-  font-weight: 700;
-  color: #1a1a1a;
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
   margin: 0 0 8px 0;
 }
 
 .shop-header-info p {
-  color: #666;
+  color: #b3b3b3;
   margin: 0;
   font-size: 15px;
 }
 
 .shop-poster-count {
-  background: #ff8000;
-  color: white;
-  padding: 6px 12px;
+  background: #1db954;
+  color: #000000;
+  padding: 8px 16px;
   border-radius: 20px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
+/* Search Info */
+.search-info {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #282828;
+  border-radius: 8px;
+  border-left: 4px solid #1db954;
+}
+
+.search-term,
+.category-filter {
+  font-size: 14px;
+  color: #ffffff;
+  background: #404040;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid #535353;
+  font-weight: 500;
+}
+
+/* Posters Grid - Spotify Card Style */
 .shop-posters-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 24px;
 }
 
 .shop-poster-card {
-  background: white;
-  border: 1px solid #e5e5e5;
+  background: #181818;
+  border: 1px solid #282828;
   border-radius: 12px;
   overflow: hidden;
   transition: all 0.3s ease;
   position: relative;
+  padding: 16px;
 }
 
 .shop-poster-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-  border-color: #ff8000;
+  transform: translateY(-8px);
+  background: #282828;
+  border-color: #404040;
+  box-shadow: 0 8px 30px rgba(29, 185, 84, 0.2);
 }
 
 .shop-poster-image {
   width: 100%;
-  height: 250px;
+  height: 180px;
   overflow: hidden;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f8f9fa;
+  background: #000000;
+  border-radius: 8px;
+  margin-bottom: 16px;
 }
 
 .shop-poster-img {
@@ -226,49 +307,54 @@
   max-height: 100%;
   width: auto;
   height: auto;
-  object-fit: contain;
-  transition: transform 0.3s ease;
+  object-fit: cover;
+  transition: all 0.3s ease;
+  border-radius: 4px;
 }
 
 .shop-poster-card:hover .shop-poster-img {
-  transform: scale(1.05);
+  transform: scale(1.08);
 }
 
+/* Stock Badge */
 .shop-stock-badge {
   position: absolute;
   top: 12px;
   right: 12px;
-  color: white;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
+  color: #000000;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
   z-index: 2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .shop-out-of-stock {
-  background: #ef4444;
+  background: #ff4d4d;
 }
 
 .shop-low-stock {
-  background: #f59e0b;
+  background: #ffa500;
 }
 
 .shop-in-stock {
-  background: #10b981;
+  background: #1db954;
 }
 
+/* Poster Info */
 .shop-poster-info {
-  padding: 20px;
+  padding: 0;
 }
 
 .shop-poster-title {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   margin: 0 0 8px 0;
-  color: #1a1a1a;
+  color: #ffffff;
   line-height: 1.4;
-  height: 44px;
+  height: auto;
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -276,17 +362,17 @@
 }
 
 .shop-poster-category {
-  color: #666;
-  font-size: 14px;
-  margin: 0 0 8px 0;
-  font-style: italic;
+  color: #b3b3b3;
+  font-size: 13px;
+  margin: 0 0 12px 0;
+  font-weight: 500;
 }
 
 .shop-poster-price {
-  color: #ff8000;
-  font-weight: 700;
+  color: #1db954;
+  font-weight: 800;
   font-size: 18px;
-  margin: 0 0 15px 0;
+  margin: 0 0 16px 0;
 }
 
 .shop-poster-actions {
@@ -294,77 +380,84 @@
   gap: 8px;
 }
 
+/* Buttons - Spotify Style */
 .shop-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 12px 20px;
   border: none;
   border-radius: 8px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
   text-decoration: none;
   font-family: inherit;
+  text-transform: none;
 }
 
 .shop-btn-primary {
-  background: #ff8000;
-  color: white;
+  background: #1db954;
+  color: #000000;
   flex: 1;
 }
 
 .shop-btn-primary:hover {
-  background: #e67300;
-  transform: translateY(-1px);
+  background: #1ed760;
+  transform: scale(1.05);
 }
 
 .shop-action-btn {
-  background: #ff8000;
-  color: white;
+  background: #1db954;
+  color: #000000;
   flex: 1;
 }
 
 .shop-action-btn:hover:not(.shop-btn-disabled) {
-  background: #e67300;
-  transform: translateY(-1px);
+  background: #1ed760;
+  transform: scale(1.05);
 }
 
 .shop-btn-disabled {
-  background: #ccc;
+  background: #535353;
+  color: #b3b3b3;
   cursor: not-allowed;
   transform: none;
 }
 
 .shop-btn-outline {
   background: transparent;
-  color: #666;
-  border: 1px solid #e5e5e5;
+  color: #b3b3b3;
+  border: 2px solid #535353;
   flex: 1;
 }
 
 .shop-btn-outline:hover {
-  background: #f8f9fa;
-  border-color: #666;
+  background: #282828;
+  border-color: #b3b3b3;
+  color: #ffffff;
+  transform: scale(1.05);
 }
 
+/* Empty State */
 .shop-empty-state {
   text-align: center;
   padding: 80px 20px;
-  color: #666;
+  color: #b3b3b3;
 }
 
 .shop-empty-state svg {
   margin-bottom: 20px;
   opacity: 0.5;
+  color: #535353;
 }
 
 .shop-empty-state h3 {
   font-size: 1.5rem;
   margin-bottom: 12px;
-  color: #374151;
+  color: #ffffff;
 }
 
 .shop-empty-state p {
@@ -372,6 +465,7 @@
   font-size: 1.1rem;
 }
 
+/* Loading */
 .shop-loading {
   display: flex;
   flex-direction: column;
@@ -384,8 +478,8 @@
 .shop-spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid #f3f4f6;
-  border-left: 4px solid #ff8000;
+  border: 4px solid #282828;
+  border-left: 4px solid #1db954;
   border-radius: 50%;
   animation: shop-spin 1s linear infinite;
 }
@@ -395,6 +489,303 @@
   100% { transform: rotate(360deg); }
 }
 
+/* Frame Modal Styles - Spotify Theme */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: #181818;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid #282828;
+}
+
+.frame-modal {
+  max-width: 600px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid #282828;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #b3b3b3;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  color: #ffffff;
+  background: #282828;
+}
+
+.frame-modal-content {
+  padding: 24px;
+}
+
+.poster-preview {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #282828;
+  border-radius: 8px;
+  border-left: 4px solid #1db954;
+}
+
+.preview-image {
+  width: 120px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid #404040;
+}
+
+.poster-info h4 {
+  margin: 0 0 8px 0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.base-price {
+  color: #1db954;
+  margin: 0;
+  font-weight: 600;
+}
+
+.frame-options {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.frame-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.frame-option-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.frame-style-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.frame-style-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #282828;
+  border: 2px solid #404040;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.frame-style-option:hover {
+  border-color: #1db954;
+  background: #333333;
+}
+
+.frame-style-option.selected {
+  border-color: #1db954;
+  background: rgba(29, 185, 84, 0.1);
+}
+
+.frame-preview {
+  width: 60px;
+  height: 80px;
+  border: 2px solid #535353;
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+}
+
+.frame-preview.black {
+  border-color: #1db954;
+  background: #000000;
+}
+
+.frame-preview.white {
+  border-color: #ffffff;
+  background: #ffffff;
+}
+
+.frame-preview.wood {
+  border-color: #8B4513;
+  background: #DEB887;
+}
+
+.frame-preview.metal {
+  border-color: #666;
+  background: linear-gradient(135deg, #ccc, #999);
+}
+
+.frame-preview.none {
+  border: 1px dashed #535353;
+  background: transparent;
+}
+
+.frame-visual {
+  width: 40px;
+  height: 60px;
+  background: #1db954;
+  opacity: 0.3;
+}
+
+.frame-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.frame-price {
+  font-size: 0.8rem;
+  color: #1db954;
+  font-weight: 600;
+}
+
+.frame-size-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.frame-size-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #282828;
+  border: 2px solid #404040;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.frame-size-option:hover {
+  border-color: #1db954;
+  background: #333333;
+}
+
+.frame-size-option.selected {
+  border-color: #1db954;
+  background: rgba(29, 185, 84, 0.1);
+}
+
+.size-name {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.size-price {
+  color: #1db954;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.price-summary {
+  border-top: 2px solid #282828;
+  padding-top: 20px;
+}
+
+.price-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  color: #b3b3b3;
+  font-size: 0.95rem;
+}
+
+.price-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #ffffff;
+  padding-top: 12px;
+  border-top: 1px solid #282828;
+  margin-top: 12px;
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 1.1rem;
+  padding: 16px;
+  background: #1db954;
+  color: #000000;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.add-to-cart-btn:hover {
+  background: #1ed760;
+  transform: scale(1.02);
+}
+
+/* REMOVED: Hover play button effect */
+/* This section has been completely removed */
+
+/* Responsive Design */
 @media (max-width: 1024px) {
   .shop-layout {
     grid-template-columns: 1fr;
@@ -428,12 +819,12 @@
   }
 
   .shop-posters-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 16px;
   }
 
   .shop-poster-info {
-    padding: 15px;
+    padding: 0;
   }
 
   .shop-poster-actions {
@@ -443,14 +834,56 @@
   .shop-poster-actions .shop-btn {
     width: 100%;
   }
+
+  /* Mobile Frame Modal */
+  .poster-preview {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .frame-style-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .frame-size-options {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 480px) {
   .shop-posters-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 
   .shop-poster-image {
-    height: 200px;
+    height: 140px;
   }
+
+  .modal-content {
+    margin: 10px;
+    max-width: calc(100vw - 20px);
+  }
+}
+
+/* Scrollbar Styling */
+.shop-content::-webkit-scrollbar,
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.shop-content::-webkit-scrollbar-track,
+.modal-content::-webkit-scrollbar-track {
+  background: #181818;
+}
+
+.shop-content::-webkit-scrollbar-thumb,
+.modal-content::-webkit-scrollbar-thumb {
+  background: #535353;
+  border-radius: 4px;
+}
+
+.shop-content::-webkit-scrollbar-thumb:hover,
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: #1db954;
 }
